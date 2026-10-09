@@ -1,0 +1,10 @@
+{
+  "data_path": "../../../data/geom/hdf5",
+  "manifest": "../../../data/geom/prepared/10pct/manifest.json",
+  "output": "../../../runs/geom/10pct/linear_fresh_u1045600_s12345",
+  "coordinate_path": "linear",
+  "max_steps": 1045600,
+  "homotopy_budget_updates": 522800,
+  "seed": 12345,
+  "data_label": "10pct"
+}
