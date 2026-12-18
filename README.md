@@ -145,7 +145,10 @@ The evaluation reports validity, atom and molecule stability, uniqueness, MMFF94
 
 ### Pretrained models
 
-**Download: SemlaFlow and direct HI-FM checkpoints trained on 10% and 100% of the data — link coming soon.**
+Download SemlaFlow and direct HI-FM checkpoints trained on 10% and 100% of the data:
+
+- [Hessian-QM9 checkpoints](https://github.com/mertcankurucu/hessian-informed-flow-matching/releases/download/v1.0.0/hifm-qm9-checkpoints.zip)
+- [GEOM-Drugs checkpoints](https://github.com/mertcankurucu/hessian-informed-flow-matching/releases/download/v1.0.0/hifm-geom-checkpoints.zip)
 
 These checkpoints allow generation and evaluation **without retraining**. Once the download is available, extract it into `checkpoints/`, complete setup and data preparation, and run the corresponding evaluation `prepare` command above.
 
