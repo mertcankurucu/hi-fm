@@ -2,13 +2,13 @@
 
 Code and data for **Hessian-Informed Flow Matching (HI-FM)**.
 
-**Paper:** [arXiv:2410.11433](https://arxiv.org/abs/2410.11433)
+[**Paper**](https://arxiv.org/abs/2410.11433) · [**Hessian-GEOM-Drugs dataset**](#hessian-geom-drugs) · [**Pretrained models**](#pretrained-models) · [**Citation**](#citation)
 
 HI-FM uses **local energy Hessians** to build flow-matching training paths that better reflect the physical structure of molecules. In our experiments, this improves **data efficiency**, reaches baseline energy and strain levels in **fewer training updates**, and improves the energetic and geometric quality of generated molecules. Hessians guide training only; generation requires no energy or Hessian evaluations.
 
 This repository implements **direct HI-FM**, **flow-time homotopy**, and **epoch homotopy** with [SemlaFlow](https://github.com/rssrwn/semla-flow), evaluated on **Hessian-QM9** and **GEOM-Drugs**.
 
-We also prepared the **Hessian-GEOM-Drugs** dataset for this paper: GEOM-Drugs conformations augmented with precomputed **MMFF94 energy Hessians**. The Hessians and data will be available for download in the [data section](#hessian-geom-drugs).
+We also prepared **Hessian-GEOM-Drugs**, a dataset of approximately 5.65 million GEOM-Drugs conformations with precomputed **MMFF94 energy Hessians**. The public download is coming soon.
 
 ## Setup
 
@@ -145,12 +145,12 @@ The evaluation reports validity, atom and molecule stability, uniqueness, MMFF94
 
 ### Pretrained models
 
-Download SemlaFlow and direct HI-FM checkpoints trained on 10% and 100% of the data:
+Download SemlaFlow and direct HI-FM checkpoints trained on 10% and 100% of the data.
 
-- [Hessian-QM9 checkpoints](https://github.com/mertcankurucu/hessian-informed-flow-matching/releases/download/v1.0.0/hifm-qm9-checkpoints.zip)
-- [GEOM-Drugs checkpoints](https://github.com/mertcankurucu/hessian-informed-flow-matching/releases/download/v1.0.0/hifm-geom-checkpoints.zip)
+- [Hessian-QM9 checkpoints](https://github.com/mertcankurucu/hi-fm/releases/download/v1.0.0/hifm-qm9-checkpoints.zip)
+- [GEOM-Drugs checkpoints](https://github.com/mertcankurucu/hi-fm/releases/download/v1.0.0/hifm-geom-checkpoints.zip)
 
-These checkpoints allow generation and evaluation **without retraining**. Once the download is available, extract it into `checkpoints/`, complete setup and data preparation, and run the corresponding evaluation `prepare` command above.
+To generate and evaluate molecules **without retraining**, extract the archive into `checkpoints/` so that it contains `qm9/` or `geom/`. Complete setup and data preparation, then run the corresponding evaluation `prepare` command above.
 
 For example, to evaluate the direct HI-FM checkpoint trained on 10% of Hessian-QM9:
 
