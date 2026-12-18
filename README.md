@@ -2,7 +2,7 @@
 
 Code and data for **Hessian-Informed Flow Matching (HI-FM)**.
 
-**Paper:** arXiv link coming soon.
+**Paper:** [arXiv:2410.11433](https://arxiv.org/abs/2410.11433)
 
 HI-FM uses **local energy Hessians** to build flow-matching training paths that better reflect the physical structure of molecules. In our experiments, this improves **data efficiency**, reaches baseline energy and strain levels in **fewer training updates**, and improves the energetic and geometric quality of generated molecules. Hessians guide training only; generation requires no energy or Hessian evaluations.
 
@@ -193,7 +193,17 @@ Use `linear_s12345.ckpt` for the SemlaFlow baseline. For a full-data model, chan
 If you use HI-FM, this implementation, or the Hessian-GEOM-Drugs data, please cite **Hessian-Informed Flow Matching**.
 
 ```bibtex
-To be updated
+@misc{sprague2026hessian,
+  title         = {{Hessian-Informed Flow Matching}},
+  author        = {Sprague, Christopher Iliffe and Kurucu, Mert Can and
+                   Tedoldi, Riccardo and Tibo, Alessandro and
+                   Janet, Jon Paul and Azizpour, Hossein},
+  year          = {2026},
+  eprint        = {2410.11433v2},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2410.11433v2}
+}
 ```
 
 ## Acknowledgements
