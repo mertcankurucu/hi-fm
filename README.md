@@ -193,16 +193,14 @@ Use `linear_s12345.ckpt` for the SemlaFlow baseline. For a full-data model, chan
 If you use HI-FM, this implementation, or the Hessian-GEOM-Drugs data, please cite **Hessian-Informed Flow Matching**.
 
 ```bibtex
-@misc{sprague2026hessian,
-  title         = {{Hessian-Informed Flow Matching}},
-  author        = {Sprague, Christopher Iliffe and Kurucu, Mert Can and
-                   Tedoldi, Riccardo and Tibo, Alessandro and
-                   Janet, Jon Paul and Azizpour, Hossein},
-  year          = {2026},
-  eprint        = {2410.11433v2},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2410.11433v2}
+@inproceedings{spraguekurucu2027hessian,
+  title     = {{Hessian-Informed Flow Matching}},
+  author    = {Sprague, Christopher Iliffe and Kurucu, Mert Can and
+               Tedoldi, Riccardo and Tibo, Alessandro and
+               Janet, Jon Paul and Azizpour, Hossein},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2410.11433v2}
 }
 ```
 
