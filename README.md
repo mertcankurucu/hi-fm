@@ -2,13 +2,13 @@
 
 Code and data for **Hessian-Informed Flow Matching (HI-FM)**.
 
-[**Paper**](https://arxiv.org/abs/2410.11433) · [**Hessian-GEOM-Drugs dataset**](#hessian-geom-drugs) · [**Pretrained models**](#pretrained-models) · [**Citation**](#citation)
+[**Paper**](https://arxiv.org/abs/2410.11433) · [**Hessian-GEOM-Drugs dataset**](https://huggingface.co/datasets/MertCanKurucu/Hessian-GEOM-Drugs) · [**Pretrained models**](#pretrained-models) · [**Citation**](#citation)
 
 HI-FM uses **local energy Hessians** to build flow-matching training paths that better reflect the physical structure of molecules. In our experiments, this improves **data efficiency**, reaches baseline energy and strain levels in **fewer training updates**, and improves the energetic and geometric quality of generated molecules. Hessians guide training only; generation requires no energy or Hessian evaluations.
 
 This repository implements **direct HI-FM**, **flow-time homotopy**, and **epoch homotopy** with [SemlaFlow](https://github.com/rssrwn/semla-flow), evaluated on **Hessian-QM9** and **GEOM-Drugs**.
 
-We also prepared **Hessian-GEOM-Drugs**, a dataset of approximately 5.65 million GEOM-Drugs conformations with precomputed **MMFF94 energy Hessians**. The public download is coming soon.
+We also prepared **Hessian-GEOM-Drugs**, a dataset of approximately 5.65 million GEOM-Drugs conformations with precomputed **MMFF94 energy Hessians**. See [download and preparation instructions](#hessian-geom-drugs).
 
 ## Setup
 
@@ -35,19 +35,27 @@ This downloads the public [Hessian-QM9 dataset](https://figshare.com/articles/da
 
 ### Hessian-GEOM-Drugs
 
-**Download: link coming soon.**
+**[Download Hessian-GEOM-Drugs on Hugging Face](https://huggingface.co/datasets/MertCanKurucu/Hessian-GEOM-Drugs/tree/main)**
 
-For this work, we computed **MMFF94 energy Hessians** for the GEOM-Drugs conformations used in our experiments. This Hessian-augmented release lets you reproduce the experiments without recalculating the Hessians.
+Use the archive and both `.npz` files together to reproduce the paper's splits. The archive is **364 GB** compressed and **472 GB** extracted. Allow about **840 GB** to keep both, plus space for preprocessing.
 
-Download and extract the files into this layout. Until the download link is available, the files can be requested from the authors.
+Once the four files below appear on Hugging Face, run these commands from the repository root with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and GNU tar. Start with a fresh `data/geom` directory.
 
-```text
-data/geom/hdf5/<n_atoms>.h5      # coordinates, atoms, bonds, and Hessians
-data/geom/geom_split.npz         # train/validation/test split
-data/geom/geom_smiles_index.npz  # molecule identities used by the split
+```bash
+(
+    set -e
+    hf download MertCanKurucu/Hessian-GEOM-Drugs --repo-type dataset \
+        Geom_wHessians.tar.gz geom_split.npz geom_smiles_index.npz SHA256SUMS \
+        --local-dir data/geom
+    cd data/geom
+    sha256sum -c SHA256SUMS
+    mkdir hdf5
+    tar -xzf Geom_wHessians.tar.gz -C hdf5 --no-same-owner \
+        --transform='s|.*/||' --wildcards --no-anchored '*.h5'
+)
 ```
 
-Then prepare the training data:
+After verifying the checksums and extracting the HDF5 files, run preprocessing.
 
 ```bash
 python run.py semla-data geom --data-path data/geom/hdf5 \
