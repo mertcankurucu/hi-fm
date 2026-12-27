@@ -37,6 +37,8 @@ This downloads the public [Hessian-QM9 dataset](https://figshare.com/articles/da
 
 **[Download Hessian-GEOM-Drugs on Hugging Face](https://huggingface.co/datasets/MertCanKurucu/Hessian-GEOM-Drugs/tree/main)**
 
+If you use Hessian-GEOM-Drugs in your research, please [cite our paper](#citation).
+
 The release contains the paper's 66 original HDF5 files (up to 72 atoms) compressed individually, plus the original split and molecule index. There are 5,651,202 conformations before training-data quality checks.
 
 From the repository root, use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) with a fresh `data/geom` directory. Allow **472 GB** for the extracted files in addition to the download and preprocessing space. The extractor checks the restored files and both split inputs against the paper's SHA-256 hashes. You can rerun it after an interruption.
