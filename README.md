@@ -8,7 +8,7 @@ HI-FM uses **local energy Hessians** to build flow-matching training paths that 
 
 This repository implements **direct HI-FM**, **flow-time homotopy**, and **epoch homotopy** with [SemlaFlow](https://github.com/rssrwn/semla-flow), evaluated on **Hessian-QM9** and **GEOM-Drugs**.
 
-We also prepared **Hessian-GEOM-Drugs**, a dataset of approximately 5.65 million GEOM-Drugs conformations with precomputed **MMFF94 energy Hessians**. See [download and preparation instructions](#hessian-geom-drugs).
+**Hessian-GEOM-Drugs** contains the 5.65 million GEOM-Drugs conformations used as inputs to our experiments, with precomputed **MMFF94 energy Hessians**. See [download and preparation instructions](#hessian-geom-drugs).
 
 ## Setup
 
@@ -37,25 +37,20 @@ This downloads the public [Hessian-QM9 dataset](https://figshare.com/articles/da
 
 **[Download Hessian-GEOM-Drugs on Hugging Face](https://huggingface.co/datasets/MertCanKurucu/Hessian-GEOM-Drugs/tree/main)**
 
-Use the archive and both `.npz` files together to reproduce the paper's splits. The archive is **364 GB** compressed and **472 GB** extracted. Allow about **840 GB** to keep both, plus space for preprocessing.
+The release contains the paper's 66 original HDF5 files (up to 72 atoms) compressed individually, plus the original split and molecule index. There are 5,651,202 conformations before training-data quality checks.
 
-Once the four files below appear on Hugging Face, run these commands from the repository root with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and GNU tar. Start with a fresh `data/geom` directory.
+From the repository root, use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) with a fresh `data/geom` directory. Allow **472 GB** for the extracted files in addition to the download and preprocessing space. The extractor checks the restored files and both split inputs against the paper's SHA-256 hashes. You can rerun it after an interruption.
 
 ```bash
 (
     set -e
     hf download MertCanKurucu/Hessian-GEOM-Drugs --repo-type dataset \
-        Geom_wHessians.tar.gz geom_split.npz geom_smiles_index.npz SHA256SUMS \
         --local-dir data/geom
-    cd data/geom
-    sha256sum -c SHA256SUMS
-    mkdir hdf5
-    tar -xzf Geom_wHessians.tar.gz -C hdf5 --no-same-owner \
-        --transform='s|.*/||' --wildcards --no-anchored '*.h5'
+    python semlaflow/hifm_data/extract_geom.py data/geom
 )
 ```
 
-After verifying the checksums and extracting the HDF5 files, run preprocessing.
+After verification, run preprocessing.
 
 ```bash
 python run.py semla-data geom --data-path data/geom/hdf5 \
